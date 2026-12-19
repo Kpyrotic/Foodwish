@@ -33,8 +33,10 @@
           <li class="nav-item"><a class="nav-link ${currentFile === "blog.html" ? "active" : ""}" href="blog.html">Blogs</a></li>
           <li class="nav-item"><a class="nav-link ${currentFile === "about.html" ? "active" : ""}" href="about.html">About</a></li>
           <li class="nav-item"><a class="nav-link ${currentFile === "contact.html" ? "active" : ""}" href="contact.html">Contact</a></li>
-          <li class="nav-item ms-lg-3"><a class="btn btn-nav" href="ingredients.html">Explore Library <i class="bi bi-arrow-up-right"></i></a></li>
-          <div class="d-flex align-items-center gap-2 ms-lg-3" id="header-auth-slot"></div>
+          <div class="d-flex flex-wrap gap-2 hero-cta-group">
+            <a href="ingredients.html" class="btn btn-teal">Explore Library</a>
+            <button type="button" class="btn btn-outline-navy" onclick="window.FoodWiseAuth?.openModal({ mode: 'signup' })"> Sign Up </button>
+          </div>
         </ul>
       </div>
     </div>

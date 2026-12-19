@@ -131,14 +131,15 @@
                   </form>
                 </div>
 
-                <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
-                <!-- Forgot Password View -->
+                <!-- ========== IDF-GEM - 20-12-26-17 ========= -->
+                <!-- Forgot Password View (2-Step) -->
                 <div id="auth-reset-view" class="d-none">
                   <button type="button" class="btn-link-inline mb-3" id="back-to-auth-btn">
                     <i class="bi bi-arrow-left"></i> Back to Sign in
                   </button>
 
-                  <form id="forgot-form">
+                  <!-- Step 1: Email + Verification Code + CAPTCHA -->
+                  <form id="forgot-verify-form">
                     <div class="mb-3">
                       <label class="form-label" for="reset-email">Email address</label>
                       <div class="d-flex gap-2">
@@ -152,7 +153,8 @@
 
                     <div class="mb-3">
                       <label class="form-label" for="reset-verify-code">Verification code</label>
-                      <input class="form-control" id="reset-verify-code" type="number" required required placeholder="6-digit code from email">
+                      <input class="form-control" id="reset-verify-code" inputmode="numeric" maxlength="6" required
+                        placeholder="6-digit code from email">
                     </div>
 
                     <div class="mb-3">
@@ -164,7 +166,18 @@
                           <i class="bi bi-arrow-clockwise"></i>
                         </button>
                       </div>
-                      <input class="form-control" id="reset-captcha-input" required placeholder="Enter the code shown above">
+                      <input class="form-control" id="reset-captcha-input" maxlength="6" required
+                        placeholder="Enter the code shown above">
+                    </div>
+
+                    <div class="auth-error d-none" id="reset-verify-error"></div>
+                    <button type="submit" class="btn btn-teal w-100 mt-2">Verify code</button>
+                  </form>
+
+                  <!-- Step 2: New Password + Confirm Password -->
+                  <form id="forgot-password-form" class="d-none">
+                    <div class="auth-success mb-3">
+                      <i class="bi bi-check-circle-fill"></i> Code &amp; CAPTCHA verified. Set your new password below.
                     </div>
 
                     <div class="mb-3">
@@ -179,12 +192,24 @@
                       </div>
                     </div>
 
+                    <div class="mb-3">
+                      <label class="form-label" for="reset-confirm-password">Confirm password</label>
+                      <div class="password-field-wrap">
+                        <input class="form-control" id="reset-confirm-password" type="password" required minlength="6"
+                          placeholder="Re-enter new password">
+                        <button type="button" class="password-toggle-btn" id="toggle-reset-confirm-password"
+                          aria-label="Show password" aria-pressed="false">
+                          <i class="bi bi-eye" id="toggle-reset-confirm-password-icon"></i>
+                        </button>
+                      </div>
+                    </div>
+
                     <div class="auth-error d-none" id="reset-error"></div>
                     <div class="auth-success d-none" id="reset-success"></div>
-                    <button type="submit" class="btn btn-teal w-100 mt-2">Verify &amp; reset password</button>
+                    <button type="submit" class="btn btn-teal w-100 mt-2">Reset password</button>
                   </form>
                 </div>
-                <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
+                <!-- ========== IDF-GEM - 20-12-26-17 ========= -->
               </div>
             </div>
           </div>
@@ -300,6 +325,7 @@
   function resetPasswordVisibility() {
     setPasswordVisibility("auth-password", "toggle-auth-password-icon", "toggle-auth-password", false);
     setPasswordVisibility("reset-new-password", "toggle-reset-password-icon", "toggle-reset-password", false);
+    setPasswordVisibility("reset-confirm-password", "toggle-reset-confirm-password-icon", "toggle-reset-confirm-password", false);
   }
 
   function openAccountModal() {
@@ -336,6 +362,18 @@
     if (box) box.textContent = out;
   }
 
+  // <!-- ========== IDF-GEM - 20-12-26-17 ========= -->
+  function showResetStep(step) {
+    const verifyForm = document.getElementById("forgot-verify-form");
+    const passwordForm = document.getElementById("forgot-password-form");
+    if (!verifyForm || !passwordForm) return;
+    verifyForm.classList.toggle("d-none", step !== 1);
+    passwordForm.classList.toggle("d-none", step !== 2);
+    if (step === 2) {
+      document.getElementById("reset-new-password")?.focus();
+    }
+  }
+
   function showForgotView(show) {
     document.getElementById("auth-main-view").classList.toggle("d-none", show);
     document.getElementById("auth-reset-view").classList.toggle("d-none", !show);
@@ -347,12 +385,40 @@
 
     if (show) {
       makeCaptcha();
+      showResetStep(1);
+      document.getElementById("reset-verify-error").classList.add("d-none");
       document.getElementById("reset-error").classList.add("d-none");
       document.getElementById("reset-success").classList.add("d-none");
       document.getElementById("reset-code-hint").classList.add("d-none");
     }
   }
-  // <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
+
+  function checkAndAdvanceResetStep(showErrors) {
+    const email = document.getElementById("reset-email").value.trim().toLowerCase();
+    const code = document.getElementById("reset-verify-code").value.trim();
+    const captcha = document.getElementById("reset-captcha-input").value.trim().toUpperCase();
+    const errorBox = document.getElementById("reset-verify-error");
+
+    const codeMatches = Boolean(generatedResetCode) && email === generatedResetEmail && code === generatedResetCode;
+    const captchaMatches = Boolean(currentCaptcha) && captcha === currentCaptcha;
+
+    if (codeMatches && captchaMatches) {
+      errorBox.classList.add("d-none");
+      showResetStep(2);
+      return true;
+    }
+
+    if (showErrors) {
+      if (!codeMatches) {
+        errorBox.textContent = "Invalid verification code. Please click Send code and enter the 6-digit code.";
+      } else {
+        errorBox.textContent = "CAPTCHA code does not match. Please try again.";
+        makeCaptcha();
+      }
+      errorBox.classList.remove("d-none");
+    }
+    return false;
+  }
 
   function bindEvents() {
     if (!window.bootstrap || !window.bootstrap.Modal) return;
@@ -362,7 +428,6 @@
       authEl.dataset.bound = "1";
       authModalInstance = bootstrap.Modal.getOrCreateInstance(authEl);
 
-      // <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
       document.getElementById("open-forgot-btn").addEventListener("click", () => {
         const typedEmail = document.getElementById("auth-email").value.trim();
         if (typedEmail) document.getElementById("reset-email").value = typedEmail;
@@ -385,6 +450,16 @@
         );
       });
 
+      document.getElementById("toggle-reset-confirm-password").addEventListener("click", () => {
+        const input = document.getElementById("reset-confirm-password");
+        setPasswordVisibility(
+          "reset-confirm-password",
+          "toggle-reset-confirm-password-icon",
+          "toggle-reset-confirm-password",
+          input.type === "password"
+        );
+      });
+
       document.getElementById("send-reset-code-btn").addEventListener("click", () => {
         const emailInput = document.getElementById("reset-email");
         if (!emailInput.checkValidity()) {
@@ -392,7 +467,7 @@
           return;
         }
         const email = emailInput.value.trim().toLowerCase();
-        const errorBox = document.getElementById("reset-error");
+        const errorBox = document.getElementById("reset-verify-error");
         const hintBox = document.getElementById("reset-code-hint");
         errorBox.classList.add("d-none");
 
@@ -409,44 +484,46 @@
         hintBox.classList.remove("d-none");
       });
 
-      document.getElementById("forgot-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const email = document.getElementById("reset-email").value.trim().toLowerCase();
-        const code = document.getElementById("reset-verify-code").value.trim();
-        const captcha = document.getElementById("reset-captcha-input").value.trim().toUpperCase();
-        const newPass = document.getElementById("reset-new-password").value;
+      ["reset-verify-code", "reset-captcha-input"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          checkAndAdvanceResetStep(false);
+        });
+      });
 
+      document.getElementById("forgot-verify-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        checkAndAdvanceResetStep(true);
+      });
+
+      document.getElementById("forgot-password-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const newPass = document.getElementById("reset-new-password").value;
+        const confirmPass = document.getElementById("reset-confirm-password").value;
         const errorBox = document.getElementById("reset-error");
         const successBox = document.getElementById("reset-success");
         errorBox.classList.add("d-none");
         successBox.classList.add("d-none");
 
-        if (!generatedResetCode || email !== generatedResetEmail || code !== generatedResetCode) {
-          errorBox.textContent = "Invalid verification code. Please click Send code and enter the 6-digit code.";
+        if (newPass !== confirmPass) {
+          errorBox.textContent = "Passwords do not match. Please re-enter them.";
           errorBox.classList.remove("d-none");
-          return;
-        }
-
-        if (captcha !== currentCaptcha) {
-          errorBox.textContent = "CAPTCHA code does not match. Please try again.";
-          errorBox.classList.remove("d-none");
-          makeCaptcha();
           return;
         }
 
         const users = loadUsers().map((u) =>
-          String(u.email || "").toLowerCase() === email ? { ...u, passwordHash: newPass } : u
+          String(u.email || "").toLowerCase() === generatedResetEmail
+            ? { ...u, passwordHash: newPass }
+            : u
         );
         saveUsers(users);
 
         generatedResetCode = "";
         generatedResetEmail = "";
-        document.getElementById("forgot-form").reset();
+        document.getElementById("forgot-verify-form").reset();
+        document.getElementById("forgot-password-form").reset();
         successBox.textContent = "Password updated! You can now sign in with your new password.";
         successBox.classList.remove("d-none");
-        makeCaptcha();
       });
-      // <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
 
       document.getElementById("tab-login").addEventListener("click", () => setMode("login"));
       document.getElementById("tab-signup").addEventListener("click", () => setMode("signup"));

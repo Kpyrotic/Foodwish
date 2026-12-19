@@ -1,5 +1,6 @@
 // <!-- ========== IDF-GEM - 19-12-26-07 ========= -->
 // <!-- ========== IDF-GEM - 19-12-26-12 ========= -->
+// <!-- ========== IDF-GEM - 20-12-26-16 ========= -->
 (function () {
   const USERS_KEY = "foodwise_blog_users_v1";
   const SESSION_KEY = "foodwise_blog_session_v1";
@@ -15,6 +16,13 @@
   let onAuthSuccessCallback = null;
   let authModalInstance = null;
   let accountModalInstance = null;
+  let slotObserver = null;
+
+  // <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
+  let generatedResetCode = "";
+  let generatedResetEmail = "";
+  let currentCaptcha = "";
+  // <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
 
   function loadUsers() {
     try {
@@ -83,43 +91,100 @@
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
+
               <div class="modal-body pt-3">
-                <div class="auth-tabs mb-3" role="tablist">
-                  <button type="button" class="auth-tab active" data-mode="login" id="tab-login">Sign in</button>
-                  <button type="button" class="auth-tab" data-mode="signup" id="tab-signup">Create account</button>
+                <div id="auth-main-view">
+                  <div class="auth-tabs mb-3" role="tablist">
+                    <button type="button" class="auth-tab active" data-mode="login" id="tab-login">Sign in</button>
+                    <button type="button" class="auth-tab" data-mode="signup" id="tab-signup">Create account</button>
+                  </div>
+
+                  <form id="auth-form">
+                    <div class="mb-3 d-none" id="auth-name-group">
+                      <label class="form-label" for="auth-name">Full name</label>
+                      <input class="form-control" id="auth-name" placeholder="Your name">
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label" for="auth-email">Email address</label>
+                      <input class="form-control" id="auth-email" type="email" required placeholder="you@example.com">
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label" for="auth-password">Password</label>
+                      <div class="password-field-wrap">
+                        <input class="form-control" id="auth-password" type="password" required minlength="6"
+                          placeholder="********">
+                        <button type="button" class="password-toggle-btn" id="toggle-auth-password" aria-label="Show password"
+                          aria-pressed="false">
+                          <i class="bi bi-eye" id="toggle-auth-password-icon"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
+                    <div class="d-flex justify-content-end mb-2">
+                      <button type="button" class="btn-link-inline small" id="open-forgot-btn">Forgot password?</button>
+                    </div>
+                    <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
+
+                    <div class="auth-error d-none" id="auth-error"></div>
+                    <button type="submit" class="btn btn-teal w-100 mt-2" id="auth-submit-btn">Sign in</button>
+                  </form>
                 </div>
 
-                <form id="auth-form">
-                  <div class="mb-3 d-none" id="auth-name-group">
-                    <label class="form-label" for="auth-name">Full name</label>
-                    <input class="form-control" id="auth-name" placeholder="Your name">
-                  </div>
-                  <div class="mb-3">
-                    <label class="form-label" for="auth-email">Email address</label>
-                    <input class="form-control" id="auth-email" type="email" required placeholder="you@example.com">
-                  </div>
-                  <div class="mb-3">
-                    <label class="form-label" for="auth-password">Password</label>
-                    <div class="password-field-wrap">
-                      <input class="form-control" id="auth-password" type="password" required minlength="6" placeholder="••••••••">
-                      <button
-                        type="button"
-                        class="password-toggle-btn"
-                        id="toggle-auth-password"
-                        aria-label="Show password"
-                        aria-pressed="false"
-                      >
-                        <i class="bi bi-eye" id="toggle-auth-password-icon"></i>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="auth-error d-none" id="auth-error"></div>
-                  <button type="submit" class="btn btn-teal w-100 mt-2" id="auth-submit-btn">Sign in</button>
-                </form>
+                <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
+                <!-- Forgot Password View -->
+                <div id="auth-reset-view" class="d-none">
+                  <button type="button" class="btn-link-inline mb-3" id="back-to-auth-btn">
+                    <i class="bi bi-arrow-left"></i> Back to Sign in
+                  </button>
 
-                <p class="small muted-text mt-3 mb-0">
-                  Default admin demo: <code>admin@foodwise.local</code> / <code>admin123</code>
-                </p>
+                  <form id="forgot-form">
+                    <div class="mb-3">
+                      <label class="form-label" for="reset-email">Email address</label>
+                      <div class="d-flex gap-2">
+                        <input class="form-control" id="reset-email" type="email" required placeholder="you@example.com">
+                        <button type="button" class="btn btn-outline-navy btn-sm flex-shrink-0" id="send-reset-code-btn">
+                          Send code
+                        </button>
+                      </div>
+                      <div class="small muted-text mt-1 d-none" id="reset-code-hint"></div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label" for="reset-verify-code">Verification code</label>
+                      <input class="form-control" id="reset-verify-code" type="number" required required placeholder="6-digit code from email">
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label" for="reset-captcha-input">CAPTCHA verification</label>
+                      <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="captcha-box" id="reset-captcha-display" aria-live="polite">AB12CD</div>
+                        <button type="button" class="btn btn-outline-navy btn-sm" id="refresh-captcha-btn"
+                          aria-label="Refresh CAPTCHA">
+                          <i class="bi bi-arrow-clockwise"></i>
+                        </button>
+                      </div>
+                      <input class="form-control" id="reset-captcha-input" required placeholder="Enter the code shown above">
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label" for="reset-new-password">New password</label>
+                      <div class="password-field-wrap">
+                        <input class="form-control" id="reset-new-password" type="password" required minlength="6"
+                          placeholder="At least 6 characters">
+                        <button type="button" class="password-toggle-btn" id="toggle-reset-password"
+                          aria-label="Show password" aria-pressed="false">
+                          <i class="bi bi-eye" id="toggle-reset-password-icon"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="auth-error d-none" id="reset-error"></div>
+                    <div class="auth-success d-none" id="reset-success"></div>
+                    <button type="submit" class="btn btn-teal w-100 mt-2">Verify &amp; reset password</button>
+                  </form>
+                </div>
+                <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
               </div>
             </div>
           </div>
@@ -221,15 +286,20 @@
     errorBox.textContent = "";
   }
 
-  function resetPasswordVisibility() {
-    const input = document.getElementById("auth-password");
-    const icon = document.getElementById("toggle-auth-password-icon");
-    const btn = document.getElementById("toggle-auth-password");
+  function setPasswordVisibility(inputId, iconId, btnId, reveal) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    const btn = document.getElementById(btnId);
     if (!input || !icon || !btn) return;
-    input.type = "password";
-    icon.className = "bi bi-eye";
-    btn.setAttribute("aria-label", "Show password");
-    btn.setAttribute("aria-pressed", "false");
+    input.type = reveal ? "text" : "password";
+    icon.className = reveal ? "bi bi-eye-slash" : "bi bi-eye";
+    btn.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+    btn.setAttribute("aria-pressed", String(reveal));
+  }
+
+  function resetPasswordVisibility() {
+    setPasswordVisibility("auth-password", "toggle-auth-password-icon", "toggle-auth-password", false);
+    setPasswordVisibility("reset-new-password", "toggle-reset-password-icon", "toggle-reset-password", false);
   }
 
   function openAccountModal() {
@@ -254,27 +324,145 @@
     accountModalInstance.show();
   }
 
+  // <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
+  function makeCaptcha() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let out = "";
+    for (let i = 0; i < 6; i++) {
+      out += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    currentCaptcha = out;
+    const box = document.getElementById("reset-captcha-display");
+    if (box) box.textContent = out;
+  }
+
+  function showForgotView(show) {
+    document.getElementById("auth-main-view").classList.toggle("d-none", show);
+    document.getElementById("auth-reset-view").classList.toggle("d-none", !show);
+    document.getElementById("authModalLabel").textContent = show
+      ? "Reset your password"
+      : authMode === "signup"
+        ? "Create your account"
+        : "Sign in to write posts";
+
+    if (show) {
+      makeCaptcha();
+      document.getElementById("reset-error").classList.add("d-none");
+      document.getElementById("reset-success").classList.add("d-none");
+      document.getElementById("reset-code-hint").classList.add("d-none");
+    }
+  }
+  // <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
+
   function bindEvents() {
+    if (!window.bootstrap || !window.bootstrap.Modal) return;
+
     const authEl = document.getElementById("authModal");
     if (authEl && authEl.dataset.bound !== "1") {
       authEl.dataset.bound = "1";
-      authModalInstance = new bootstrap.Modal(authEl);
+      authModalInstance = bootstrap.Modal.getOrCreateInstance(authEl);
+
+      // <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
+      document.getElementById("open-forgot-btn").addEventListener("click", () => {
+        const typedEmail = document.getElementById("auth-email").value.trim();
+        if (typedEmail) document.getElementById("reset-email").value = typedEmail;
+        showForgotView(true);
+      });
+
+      document.getElementById("back-to-auth-btn").addEventListener("click", () => {
+        showForgotView(false);
+      });
+
+      document.getElementById("refresh-captcha-btn").addEventListener("click", makeCaptcha);
+
+      document.getElementById("toggle-reset-password").addEventListener("click", () => {
+        const input = document.getElementById("reset-new-password");
+        setPasswordVisibility(
+          "reset-new-password",
+          "toggle-reset-password-icon",
+          "toggle-reset-password",
+          input.type === "password"
+        );
+      });
+
+      document.getElementById("send-reset-code-btn").addEventListener("click", () => {
+        const emailInput = document.getElementById("reset-email");
+        if (!emailInput.checkValidity()) {
+          emailInput.reportValidity();
+          return;
+        }
+        const email = emailInput.value.trim().toLowerCase();
+        const errorBox = document.getElementById("reset-error");
+        const hintBox = document.getElementById("reset-code-hint");
+        errorBox.classList.add("d-none");
+
+        const user = loadUsers().find((u) => String(u.email || "").toLowerCase() === email);
+        if (!user) {
+          errorBox.textContent = "No account found for this email address.";
+          errorBox.classList.remove("d-none");
+          return;
+        }
+
+        generatedResetCode = String(Math.floor(100000 + Math.random() * 900000));
+        generatedResetEmail = email;
+        hintBox.innerHTML = `Demo mode (no mail server): your verification code is <strong>${generatedResetCode}</strong>`;
+        hintBox.classList.remove("d-none");
+      });
+
+      document.getElementById("forgot-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("reset-email").value.trim().toLowerCase();
+        const code = document.getElementById("reset-verify-code").value.trim();
+        const captcha = document.getElementById("reset-captcha-input").value.trim().toUpperCase();
+        const newPass = document.getElementById("reset-new-password").value;
+
+        const errorBox = document.getElementById("reset-error");
+        const successBox = document.getElementById("reset-success");
+        errorBox.classList.add("d-none");
+        successBox.classList.add("d-none");
+
+        if (!generatedResetCode || email !== generatedResetEmail || code !== generatedResetCode) {
+          errorBox.textContent = "Invalid verification code. Please click Send code and enter the 6-digit code.";
+          errorBox.classList.remove("d-none");
+          return;
+        }
+
+        if (captcha !== currentCaptcha) {
+          errorBox.textContent = "CAPTCHA code does not match. Please try again.";
+          errorBox.classList.remove("d-none");
+          makeCaptcha();
+          return;
+        }
+
+        const users = loadUsers().map((u) =>
+          String(u.email || "").toLowerCase() === email ? { ...u, passwordHash: newPass } : u
+        );
+        saveUsers(users);
+
+        generatedResetCode = "";
+        generatedResetEmail = "";
+        document.getElementById("forgot-form").reset();
+        successBox.textContent = "Password updated! You can now sign in with your new password.";
+        successBox.classList.remove("d-none");
+        makeCaptcha();
+      });
+      // <!-- ========== IDF-GEM - 19-12-26-14 ========= -->
 
       document.getElementById("tab-login").addEventListener("click", () => setMode("login"));
       document.getElementById("tab-signup").addEventListener("click", () => setMode("signup"));
 
       document.getElementById("toggle-auth-password").addEventListener("click", () => {
         const input = document.getElementById("auth-password");
-        const icon = document.getElementById("toggle-auth-password-icon");
-        const btn = document.getElementById("toggle-auth-password");
-        const reveal = input.type === "password";
-        input.type = reveal ? "text" : "password";
-        icon.className = reveal ? "bi bi-eye-slash" : "bi bi-eye";
-        btn.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
-        btn.setAttribute("aria-pressed", String(reveal));
+        setPasswordVisibility(
+          "auth-password",
+          "toggle-auth-password-icon",
+          "toggle-auth-password",
+          input.type === "password"
+        );
       });
 
       authEl.addEventListener("hidden.bs.modal", () => {
+        showForgotView(false);
         resetPasswordVisibility();
         onAuthSuccessCallback = null;
       });
@@ -322,7 +510,7 @@
     const acctEl = document.getElementById("accountMenuModal");
     if (acctEl && acctEl.dataset.bound !== "1") {
       acctEl.dataset.bound = "1";
-      accountModalInstance = new bootstrap.Modal(acctEl);
+      accountModalInstance = bootstrap.Modal.getOrCreateInstance(acctEl);
 
       document.getElementById("acct-open-profile").addEventListener("click", () => showAccountView("profile"));
       document.getElementById("acct-open-settings").addEventListener("click", () => showAccountView("settings"));
@@ -363,14 +551,17 @@
   function openModal(options = {}) {
     ensureModalsDOM();
     bindEvents();
+    showForgotView(false);
     setMode(options.mode === "signup" ? "signup" : "login");
     onAuthSuccessCallback = typeof options.onSuccess === "function" ? options.onSuccess : null;
-    authModalInstance.show();
+    authModalInstance?.show();
   }
 
+  // <!-- ========== IDF-GEM - 19-12-26-13 ========= -->
   function mountHeaderButton(containerSelector = "#header-auth-slot") {
     const slot = document.querySelector(containerSelector);
-    if (!slot) return;
+    if (!slot || slot.dataset.authMounted === "1") return;
+    slot.dataset.authMounted = "1";
 
     function paint() {
       const session = getSession();
@@ -397,8 +588,24 @@
     window.addEventListener("foodwise:auth-change", paint);
   }
 
-  ensureModalsDOM();
-  bindEvents();
+  function autoInit() {
+    ensureModalsDOM();
+    bindEvents();
+    mountHeaderButton("#header-auth-slot");
+
+    if (!slotObserver && document.body) {
+      slotObserver = new MutationObserver(() => {
+        const unmounted = document.querySelector("#header-auth-slot:not([data-auth-mounted='1'])");
+        if (unmounted) {
+          mountHeaderButton("#header-auth-slot");
+          slotObserver.disconnect();
+          slotObserver = null;
+        }
+      });
+      slotObserver.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+  // <!-- ========== IDF-GEM - 19-12-26-13 ========= -->
 
   window.FoodWiseAuth = {
     getSession,
@@ -408,59 +615,12 @@
     openAccountModal,
     mountHeaderButton
   };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", autoInit, { once: true });
+  } else {
+    autoInit();
+  }
 })();
 // <!-- ========== IDF-GEM - 19-12-26-12 ========= -->
 // <!-- ========== IDF-GEM - 19-12-26-07 ========= -->
-
-// <!-- ========== IDF-GEM - 19-12-26-13 ========= -->
-// Add this inside mountHeaderButton() at the top of the function:
-function mountHeaderButton(containerSelector = "#header-auth-slot") {
-  const slot = document.querySelector(containerSelector);
-  if (!slot || slot.dataset.authMounted === "1") return;
-  slot.dataset.authMounted = "1";
-
-  function paint() {
-    const session = getSession();
-    if (session) {
-      const firstName = getFirstName(session.name);
-      slot.innerHTML = `
-          <button type="button" class="btn btn-nav btn-sm account-trigger-btn" id="header-account-btn" aria-haspopup="dialog">
-            <span class="account-avatar-mini">${escapeHtml(firstName.charAt(0).toUpperCase())}</span>
-            <span>${escapeHtml(firstName)}</span>
-          </button>
-        `;
-      document.getElementById("header-account-btn").addEventListener("click", openAccountModal);
-    } else {
-      slot.innerHTML = `
-          <button type="button" class="btn btn-nav btn-sm" id="header-signup-btn">
-            <i class="bi bi-person-plus"></i> Sign up
-          </button>
-        `;
-      document.getElementById("header-signup-btn").addEventListener("click", () => openModal({ mode: "signup" }));
-    }
-  }
-
-  paint();
-  window.addEventListener("foodwise:auth-change", paint);
-}
-
-// Auto-init on EVERY page, even if js/main.js injects #site-header later
-function autoInit() {
-  ensureModalsDOM();
-  bindEvents();
-  mountHeaderButton("#header-auth-slot");
-
-  const observer = new MutationObserver(() => {
-    if (document.querySelector("#header-auth-slot:not([data-auth-mounted='1'])")) {
-      mountHeaderButton("#header-auth-slot");
-    }
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", autoInit);
-} else {
-  autoInit();
-}
-// <!-- ========== IDF-GEM - 19-12-26-13 ========= -->

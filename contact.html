@@ -1,49 +1,159 @@
+<!-- ========== IDF-GEM - 19-12-26-08 ========= -->
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Methodology — FoodWise</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Contact FoodWise for ingredient questions, corrections, recipe submissions, or general support.">
+  <title>Contact — FoodWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
+
 <body>
   <div id="site-header"></div>
+
   <main>
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">EDITORIAL METHODOLOGY</span>
-        <h1 class="page-title mt-3">Food knowledge built on <span class="accent">clarity.</span></h1>
-        <p class="page-intro">Understanding nutrition should feel structured and empowering, not overwhelming.</p>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> GET IN TOUCH</span>
+        <h1 class="page-title mt-3">Contact <span class="accent">FoodWise.</span></h1>
+        <p class="page-intro">Have a question about an ingredient, a blog post, or a correction? Send us a message or
+          check the quick help options.</p>
       </div>
     </section>
+
     <section class="section-space">
-      <div class="container narrow-container">
-        <h2 class="section-title">A disciplined way to read about food</h2>
-        <p class="body-large mt-3">FoodWise is an independent educational reference designed around a clear standard: people deserve balanced, transparent information about everyday ingredients.</p>
-        <p class="text-secondary">Our ingredient monographs outline nutritional composition, summarize what peer-reviewed evidence suggests, and highlight key safety precautions. We distinguish between established consensus, promising early research, and unsupported claims.</p>
-        <div class="callout-box my-5">
-          <i class="bi bi-shield-check"></i>
-          <div>
-            <strong>Our editorial commitment</strong>
-            <p class="mb-0 text-secondary">No miracle cures. No fearmongering. Just clear explanations, balanced context, and transparent sourcing.</p>
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <!-- Left Card: Contact Form -->
+          <div class="col-lg-7">
+            <div class="contact-card contact-glass-card h-100">
+              <span class="eyebrow"><span class="eyebrow-dot"></span> SEND A MESSAGE</span>
+              <h2 class="section-title mt-3 mb-2" style="font-size: 28px;">Write to us</h2>
+              <p class="section-subtitle mb-4">Fill out the form below and we will get back to you as soon as possible.
+              </p>
+
+              <form id="contact-form">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="contact-name">Full name</label>
+                    <input class="form-control" id="contact-name" type="text" required placeholder="Your name">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="contact-email">Email address</label>
+                    <input class="form-control" id="contact-email" type="email" required placeholder="you@example.com">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="contact-topic">Topic</label>
+                    <select class="form-select" id="contact-topic">
+                      <option value="General Inquiry">General Inquiry</option>
+                      <option value="Ingredient Correction">Ingredient Correction</option>
+                      <option value="Blog & Recipe Question">Blog & Recipe Question</option>
+                      <option value="Account / Sign-in Help">Account / Sign-in Help</option>
+                      <option value="Feedback & Suggestions">Feedback & Suggestions</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="contact-message">Message</label>
+                    <textarea class="form-control" id="contact-message" rows="5" required
+                      placeholder="Tell us how we can help..."></textarea>
+                  </div>
+                  <div class="col-12">
+                    <div class="contact-success d-none" id="contact-success">
+                      <i class="bi bi-check-circle-fill"></i>
+                      <span>Thanks! Your message has been received. We'll respond shortly.</span>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-teal">
+                      <i class="bi bi-send"></i> Send message
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Card: Support Info & Quick Help -->
+          <div class="col-lg-5">
+            <div class="contact-card contact-glass-card h-100 d-flex flex-column justify-content-between gap-4">
+              <div>
+                <span class="eyebrow"><span class="eyebrow-dot"></span> SUPPORT INFO</span>
+                <h2 class="section-title mt-3 mb-2" style="font-size: 26px;">Quick help</h2>
+                <p class="section-subtitle mb-4">Direct ways to reach us and answers to common questions.</p>
+
+                <div class="support-info-list">
+                  <div class="support-info-item">
+                    <div class="support-icon"><i class="bi bi-envelope"></i></div>
+                    <div>
+                      <strong>Email support</strong>
+                      <span>support@foodwise.example</span>
+                    </div>
+                  </div>
+                  <div class="support-info-item">
+                    <div class="support-icon"><i class="bi bi-clock"></i></div>
+                    <div>
+                      <strong>Response time</strong>
+                      <span>Usually within 24–48 hours</span>
+                    </div>
+                  </div>
+                  <div class="support-info-item">
+                    <div class="support-icon"><i class="bi bi-journal-text"></i></div>
+                    <div>
+                      <strong>Blog & submissions</strong>
+                      <span>Sign in on the <a href="blog.html" class="text-link">Blog page</a> to publish your
+                        recipes.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sidebar-note">
+                <i class="bi bi-shield-check"></i>
+                <strong>Quick tip</strong>
+                <p>For ingredient or nutrition corrections, include the ingredient name and a brief note so we can
+                  review it faster.</p>
+                <a href="ingredients.html">Browse ingredients <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
           </div>
         </div>
-        <h2 class="section-title">Core pillars</h2>
-        <div class="row g-3 mt-2">
-          <div class="col-md-4"><div class="value-card"><i class="bi bi-journal-medical"></i><h3>Evidence first</h3><p>Ground claims in reputable medical and nutritional literature with clear references.</p></div></div>
-          <div class="col-md-4"><div class="value-card"><i class="bi bi-exclamation-octagon"></i><h3>Safety matters</h3><p>Surface interactions, supplement dose differences, allergens, and vulnerable groups.</p></div></div>
-          <div class="col-md-4"><div class="value-card"><i class="bi bi-sliders"></i><h3>Plain language</h3><p>Translate complex biochemical and dietary concepts without overstating certainty.</p></div></div>
-        </div>
-        <p class="small muted-text mt-5">FoodWise is an informational concept. Before publishing health articles, each guide should be reviewed against current authoritative sources and by a qualified healthcare professional.</p>
       </div>
     </section>
   </main>
+
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth-modal.js"></script>
   <script src="data/ingredients.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    (function () {
+      if (window.FoodWiseAuth) {
+        window.FoodWiseAuth.mountHeaderButton("#header-auth-slot");
+      }
+
+      const form = document.getElementById("contact-form");
+      const success = document.getElementById("contact-success");
+      if (!form) return;
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        success.classList.remove("d-none");
+        form.reset();
+      });
+    })();
+  </script>
 </body>
+
 </html>
+<!-- ========== IDF-GEM - 19-12-26-08 ========= -->

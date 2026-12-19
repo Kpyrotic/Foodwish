@@ -57,6 +57,8 @@
           <a href="ingredients.html">Ingredient Index</a>
           <a href="ingredients.html?view=table">Ingredients view</a>
           <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="blog.html">Blog</a>
         </div>
         <div class="col-6 col-lg-2">
           <h6>Governance</h6>

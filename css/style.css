@@ -1563,10 +1563,22 @@ img {
   .footer-bottom {
     flex-direction: column;
   }
+
+  /* <!-- ========== IDF-GEM - 19-12-26-10 ========= --> */
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  
+  .hero-cta-group .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  /* <!-- ========== IDF-GEM - 19-12-26-10 ========= --> */
 }
-
 /* <!-- ========== IDF-GEM - 17-12-26-04 ========= --> */
-
 
 /* <!-- ========== IDF-GEM - 19-12-26-05 ========= --> */
 /* Blog Page & Glass Modals */

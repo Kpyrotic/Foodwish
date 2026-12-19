@@ -29,10 +29,12 @@
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
           <li class="nav-item"><a class="nav-link ${currentFile === "index.html" ? "active" : ""}" href="index.html">Overview</a></li>
-          <li class="nav-item"><a class="nav-link ${["ingredients.html", "ingredient.html"].includes(currentFile) ? "active" : ""}" href="ingredients.html">Ingredient</a></li>
-          <li class="nav-item"><a class="nav-link ${currentFile === "about.html" ? "active" : ""}" href="about.html">Methodology</a></li>
+          <li class="nav-item"><a class="nav-link ${["ingredients.html", "ingredient.html"].includes(currentFile) ? "active" : ""}" href="ingredients.html">Ingredients</a></li>
+          <li class="nav-item"><a class="nav-link ${currentFile === "blog.html" ? "active" : ""}" href="blog.html">Blogs</a></li>
+          <li class="nav-item"><a class="nav-link ${currentFile === "about.html" ? "active" : ""}" href="about.html">About</a></li>
           <li class="nav-item"><a class="nav-link ${currentFile === "contact.html" ? "active" : ""}" href="contact.html">Contact</a></li>
           <li class="nav-item ms-lg-3"><a class="btn btn-nav" href="ingredients.html">Explore Library <i class="bi bi-arrow-up-right"></i></a></li>
+          <div class="d-flex align-items-center gap-2 ms-lg-3" id="header-auth-slot"></div>
         </ul>
       </div>
     </div>
@@ -50,8 +52,8 @@
         <div class="col-6 col-lg-2">
           <h6>Directory</h6>
           <a href="ingredients.html">Ingredient Index</a>
-          <a href="ingredients.html?view=table">Matrix View</a>
-          <a href="about.html">Methodology</a>
+          <a href="ingredients.html?view=table">Ingredients view</a>
+          <a href="about.html">About</a>
         </div>
         <div class="col-6 col-lg-2">
           <h6>Governance</h6>
@@ -320,7 +322,7 @@
                 </button>
               </div>
               <div class="detail-meta">
-                <span><i class="bi bi-shield-check"></i> EVIDENCE-REVIEWED</span>
+                <span><i class="bi bi-shield-check"></i> REVIEWED</span>
                 <span><i class="bi bi-clock"></i> 5 MIN READ</span>
               </div>
             </div>

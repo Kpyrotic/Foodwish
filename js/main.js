@@ -26,14 +26,15 @@
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
+      
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-          <li class="nav-item"><a class="nav-link ${currentFile === "index.html" ? "active" : ""}" href="index.html">Overview</a></li>
-          <li class="nav-item"><a class="nav-link ${["ingredients.html", "ingredient.html"].includes(currentFile) ? "active" : ""}" href="ingredients.html">Ingredients</a></li>
-          <li class="nav-item"><a class="nav-link ${currentFile === "blog.html" ? "active" : ""}" href="blog.html">Blogs</a></li>
-          <li class="nav-item"><a class="nav-link ${currentFile === "about.html" ? "active" : ""}" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link ${currentFile === "contact.html" ? "active" : ""}" href="contact.html">Contact</a></li>
-          <div class="d-flex flex-wrap gap-2 hero-cta-group">
+          <li class="nav-item pt-5"><a class="nav-link ${currentFile === "index.html" ? "active" : ""}" href="index.html">Overview</a></li>
+          <li class="nav-item pt-5"><a class="nav-link ${["ingredients.html", "ingredient.html"].includes(currentFile) ? "active" : ""}" href="ingredients.html">Ingredients</a></li>
+          <li class="nav-item pt-5"><a class="nav-link ${currentFile === "blog.html" ? "active" : ""}" href="blog.html">Blogs</a></li>
+          <li class="nav-item pt-5"><a class="nav-link ${currentFile === "about.html" ? "active" : ""}" href="about.html">About</a></li>
+          <li class="nav-item pt-5"><a class="nav-link ${currentFile === "contact.html" ? "active" : ""}" href="contact.html">Contact</a></li>
+          <div class="d-flex flex-wrap gap-2 hero-cta-group pt-5">
             <a href="ingredients.html" class="btn btn-teal">Explore Library</a>
             <button type="button" class="btn btn-outline-navy" onclick="window.FoodWiseAuth?.openModal({ mode: 'signup' })"> Sign Up </button>
           </div>

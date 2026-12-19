@@ -216,14 +216,16 @@ img {
 }
 
 .btn-nav {
-  background: var(--glass-dark);
+  background: linear-gradient(135deg, var(--accent-rust), var(--accent-rust-dark));
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: #fff;
-  padding: 9px 18px;
+  box-shadow: 0 8px 18px rgba(150, 71, 52, 0.24);
 }
 
 .btn-nav:hover {
-  background: var(--ocean-teal);
+  transform: translateY(-1px);
   color: #fff;
+  box-shadow: 0 12px 24px rgba(150, 71, 52, 0.34);
 }
 
 .view-toggle {

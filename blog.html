@@ -128,19 +128,18 @@
     <!-- Create / Edit Blog Post Modal -->
     <div class="modal fade" id="blogEditorModal" tabindex="-1" aria-labelledby="blogEditorLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
-            <div class="modal-content glass-modal">
-                <div class="modal-header">
+            <div class="modal-content glass-modal glass-auth-modal">
+                <div class="modal-header border-0">
                     <h5 class="modal-title fw-bold" id="blogEditorLabel">New Food & Drink Post</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form id="blog-editor-form">
+                <form id="blog-editor-form" style="display: flex; flex-direction: column; overflow: hidden; min-height: 0;">
                     <div class="modal-body">
                         <input type="hidden" id="post-id">
                         <div class="row g-3">
                             <div class="col-md-8">
                                 <label class="form-label" for="post-title">Title</label>
-                                <input class="form-control" id="post-title" required
-                                    placeholder="e.g., Golden Turmeric Ginger Latte">
+                                <input class="form-control" id="post-title" required placeholder="e.g., Golden Turmeric Ginger Latte">
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label" for="post-type">Category</label>
@@ -153,8 +152,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label" for="post-image">Image URL (optional)</label>
-                                <input class="form-control" id="post-image" type="url"
-                                    placeholder="https://images.unsplash.com/...">
+                                <input class="form-control" id="post-image" type="url" placeholder="https://images.unsplash.com/...">
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label" for="post-prep-time">Prep time</label>
@@ -166,43 +164,40 @@
                             </div>
                             <div class="col-12">
                                 <label class="form-label" for="post-summary">Short summary</label>
-                                <input class="form-control" id="post-summary" required
-                                    placeholder="One-line overview of the drink or dish">
+                                <input class="form-control" id="post-summary" required placeholder="One-line overview of the drink or dish">
                             </div>
                             <div class="col-12">
                                 <label class="form-label" for="post-ingredients">Ingredients (one per line)</label>
-                                <textarea class="form-control" id="post-ingredients" rows="3"
+                                <textarea class="form-control" id="post-ingredients" rows="5"
                                     placeholder="1 cup unsweetened oat milk&#10;1/2 tsp turmeric&#10;Pinch of black pepper"></textarea>
                             </div>
                             <div class="col-12">
                                 <label class="form-label" for="post-steps">How to make it (step-by-step, one per
                                     line)</label>
-                                <textarea class="form-control" id="post-steps" rows="4" required
+                                <textarea class="form-control" id="post-steps" rows="5" required
                                     placeholder="Warm the milk gently without boiling.&#10;Whisk in turmeric, ginger, and black pepper.&#10;Pour and top with cinnamon."></textarea>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label" for="post-benefits">How it helps your health (one per
-                                    line)</label>
-                                <textarea class="form-control" id="post-benefits" rows="3" required
+                                <label class="form-label" for="post-benefits">How it helps your health (one per line)</label>
+                                <textarea class="form-control" id="post-benefits" rows="5" required
                                     placeholder="Curcumin + piperine supports absorption.&#10;Warming spices can soothe digestion."></textarea>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label" for="post-cautions">Precautions / notes (optional)</label>
-                                <textarea class="form-control" id="post-cautions" rows="3"
+                                <textarea class="form-control" id="post-cautions" rows="5"
                                     placeholder="Check interactions if on blood thinners."></textarea>
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
+                    <div class="modal-footer border-0">
                         <button type="button" class="btn btn-outline-navy" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit" class="btn btn-teal"><i class="bi bi-check2-circle"></i> Save
-                            post</button>
+                        <button type="submit" class="btn btn-teal">Save post</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
-
+    
     <!-- Read Full Post Modal -->
     <div class="modal fade" id="blogReaderModal" tabindex="-1" aria-labelledby="blogReaderLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-scrollable">

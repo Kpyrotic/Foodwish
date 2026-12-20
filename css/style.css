@@ -1999,3 +1999,35 @@ img {
   font-weight: 600;
 }
 /* // <!-- ========== IDF-GEM - 19-12-26-14 ========= --> */
+
+
+/* ========== IDF-GEM - 20-12-26-20 ========= */
+/* Scrollable Blog Edit Modal */
+.modal-dialog-scrollable .modal-content {
+  max-height: calc(100vh - 2rem);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-dialog-scrollable .modal-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
+}
+
+/* Optional subtle teal scrollbar inside the glass modal */
+.modal-dialog-scrollable .modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-dialog-scrollable .modal-body::-webkit-scrollbar-thumb {
+  background: rgba(2, 73, 80, 0.28);
+  border-radius: 999px;
+}
+
+.modal-dialog-scrollable .modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* ========== IDF-GEM - 20-12-26-20 ========= */

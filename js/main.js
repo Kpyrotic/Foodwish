@@ -64,6 +64,7 @@
           <h6>Governance</h6>
           <a href="disclaimer.html">Health Disclaimer</a>
           <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="privacy.html">Privacy Policy</a>
           <a href="contact.html">Contact Team</a>
         </div>
         <div class="col-lg-3">

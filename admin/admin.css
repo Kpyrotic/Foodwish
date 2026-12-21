@@ -1,0 +1,66 @@
+/* <!-- ========== IDF-GEM - 22-12-26-23 ========= --> */
+.admin-shell {
+    padding: 2.25rem 0 4rem;
+}
+
+.admin-glass-panel {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 1.15rem;
+    box-shadow: 0 12px 30px rgba(0, 49, 53, 0.08);
+}
+
+.admin-stat-card {
+    padding: 1.1rem 1.25rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(2, 73, 80, 0.12);
+}
+
+.admin-stat-value {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #003135;
+}
+
+.admin-tabs .nav-link {
+    color: #024950;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+}
+
+.admin-tabs .nav-link.active {
+    background: #024950;
+    color: #F7FBFD;
+}
+
+.admin-thumb {
+    width: 58px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(0, 49, 53, 0.14);
+}
+
+.admin-gate-card {
+    max-width: 520px;
+    margin: 3rem auto;
+    padding: 2.25rem;
+    text-align: center;
+}
+
+.btn-rust {
+    background: #964734;
+    color: #F7FBFD;
+    border: none;
+}
+
+.btn-rust:hover {
+    background: #7b3727;
+    color: #F7FBFD;
+}
+/* <!-- ========== IDF-GEM - 22-12-26-23 ========= --> */

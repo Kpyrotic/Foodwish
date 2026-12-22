@@ -1,8 +1,23 @@
 (() => {
   "use strict";
-  const ingredients = window.FOODWISE_INGREDIENTS || [];
+  // const ingredients = window.FOODWISE_INGREDIENTS || [];
   const $ = (selector, root = document) => root.querySelector(selector);
   const currentFile = window.location.pathname.split("/").pop() || "index.html";
+
+  /* <!-- ========== IDF-GEM - 22-12-26-25B ========= --> */
+  const INGREDIENTS_KEY = "foodwise_ingredients_data_v1";
+  const getIngredients = () => {
+    try {
+      const raw = localStorage.getItem(INGREDIENTS_KEY);
+      if (raw !== null) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch { }
+    return window.FOODWISE_INGREDIENTS || [];
+  };
+  let ingredients = getIngredients();
+  /* <!-- ========== IDF-GEM - 22-12-26-25B ========= --> */
 
   // Persistent Comparison State (up to 3 ingredients)
   const COMPARE_KEY = "foodwise_compare_slugs";
@@ -35,7 +50,6 @@
           <li class="nav-item py-1"><a class="nav-link ${currentFile === "about.html" ? "active" : ""}" href="about.html">About</a></li>
           <li class="nav-item py-1"><a class="nav-link ${currentFile === "contact.html" ? "active" : ""}" href="contact.html">Contact</a></li>
           <div class="d-flex flex-wrap mt-2 gap-2 hero-cta-group">
-            <a href="ingredients.html" class="btn btn-teal py-1">Explore Library</a>
             <div class="d-flex align-items-center gap-2 ms-lg-3" id="header-auth-slot"></div>
           </div>
         </ul>
@@ -104,30 +118,85 @@
   const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // Card Renderer with Compare Pin
+  // const card = item => {
+  //   const isPinned = getCompareList().includes(item.slug);
+  //   const keyMetric = item.nutrition?.[0] ? `${item.nutrition[0][0]}: ${item.nutrition[0][1]}` : item.category;
+  //   return `
+  //   <div class="col-sm-6 col-lg-3">
+  //     <div class="ingredient-card">
+  //       <div class="ingredient-card-image">
+  //         <a href="ingredient.html?slug=${encodeURIComponent(item.slug)}">
+  //           <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
+  //         </a>
+  //         <span class="card-category">${escapeHTML(item.category)}</span>
+  //         <button type="button" class="card-compare-btn ${isPinned ? "active" : ""}" data-compare-slug="${escapeHTML(item.slug)}" title="${isPinned ? "Remove from comparison" : "Pin to compare"}">
+  //           <i class="bi ${isPinned ? "bi-check-lg" : "bi-plus-lg"}"></i>
+  //         </button>
+  //       </div>
+  //       <a class="ingredient-card-body" href="ingredient.html?slug=${encodeURIComponent(item.slug)}">
+  //         <h3>${escapeHTML(item.name)}</h3>
+  //         <p>${escapeHTML(item.tagline)}</p>
+  //         <span class="card-meta-pill">${escapeHTML(keyMetric)}</span>
+  //         <span class="card-read">Inspect profile <i class="bi bi-arrow-right"></i></span>
+  //       </a>
+  //     </div>
+  //   </div>`;
+  // };
+
+  // /* ========== IDS-21-12-26 - 02 ========= */
+  // Truncate helper for card info-box
+  const truncate = (str, max = 90) => {
+    const s = String(str || "").trim();
+    if (!s) return "";
+    return s.length > max ? s.slice(0, max).trim().replace(/[.,;:]$/, "") + "…" : s;
+  };
+
+  // Card Renderer with Compare Pin — check.html fruit-card style
   const card = item => {
     const isPinned = getCompareList().includes(item.slug);
-    const keyMetric = item.nutrition?.[0] ? `${item.nutrition[0][0]}: ${item.nutrition[0][1]}` : item.category;
+
+    const pills = (item.nutrition || [])
+      .slice(0, 3)
+      .map(([label, value]) => `<span class="nutrition-pill">${escapeHTML(label)}: ${escapeHTML(value)}</span>`)
+      .join("");
+
+    const howLine = truncate(item.how, 90);
+    const benefitLine = item.benefits?.[0]?.[0] || "";
+    const cautionLine = item.risks?.[0]?.[0] || "";
+    const subLine = [item.category, item.tagline].filter(Boolean).join(" · ");
+
     return `
-    <div class="col-sm-6 col-lg-3">
-      <div class="ingredient-card">
-        <div class="ingredient-card-image">
-          <a href="ingredient.html?slug=${encodeURIComponent(item.slug)}">
-            <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
-          </a>
-          <span class="card-category">${escapeHTML(item.category)}</span>
-          <button type="button" class="card-compare-btn ${isPinned ? "active" : ""}" data-compare-slug="${escapeHTML(item.slug)}" title="${isPinned ? "Remove from comparison" : "Pin to compare"}">
-            <i class="bi ${isPinned ? "bi-check-lg" : "bi-plus-lg"}"></i>
-          </button>
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card ingredient-fruit-card"
+           style="background-image: url('${escapeHTML(item.image)}');"
+           data-ingredient-slug="${escapeHTML(item.slug)}"
+           role="link" tabindex="0"
+           aria-label="Open ${escapeHTML(item.name)} profile">
+        <div class="fruit-card-content">
+          <div class="d-flex flex-nowrap gap-2 justify-content-between align-items-start">
+            <div class="d-flex flex-wrap gap-2">${pills}</div>
+            <button type="button"
+                    class="card-compare-btn ${isPinned ? "active" : ""}"
+                    data-compare-slug="${escapeHTML(item.slug)}"
+                    title="${isPinned ? "Remove from comparison" : "Pin to compare"}">
+              <i class="bi ${isPinned ? "bi-check-lg" : "bi-plus-lg"}"></i>
+            </button>
+          </div>
+          <div>
+            ${item.category ? `<span class="card-category-inline">${escapeHTML(item.category)}</span>` : ""}
+            <h3 class="fw-bold mb-1">${escapeHTML(item.name)}</h3>
+            <p class="text-white-50 small mb-3">${escapeHTML(subLine)}</p>
+            <div class="info-box">
+              ${howLine ? `<p><strong class="text-warning"><i class="bi bi-clock me-1"></i>How to use:</strong> ${escapeHTML(howLine)}</p>` : ""}
+              ${benefitLine ? `<p><strong class="text-success"><i class="bi bi-heart-pulse me-1"></i>Key benefit:</strong> ${escapeHTML(benefitLine)}</p>` : ""}
+              ${cautionLine ? `<p><strong class="text-info"><i class="bi bi-info-circle me-1"></i>Key caution:</strong> ${escapeHTML(cautionLine)}</p>` : ""}
+            </div>
+          </div>
         </div>
-        <a class="ingredient-card-body" href="ingredient.html?slug=${encodeURIComponent(item.slug)}">
-          <h3>${escapeHTML(item.name)}</h3>
-          <p>${escapeHTML(item.tagline)}</p>
-          <span class="card-meta-pill">${escapeHTML(keyMetric)}</span>
-          <span class="card-read">Inspect profile <i class="bi bi-arrow-right"></i></span>
-        </a>
       </div>
     </div>`;
   };
+  // /* ========== IDS-21-12-26 - 02 ========= */
 
   // Matrix Table Renderer (Polpharma Pipeline Style)
   const renderMatrixTable = (items, container) => {
@@ -174,7 +243,7 @@
   if (featured) featured.innerHTML = ingredients.slice(0, 4).map(card).join("");
 
   const homeMatrix = $("#home-pipeline-matrix");
-  if (homeMatrix) renderMatrixTable(ingredients.slice(0, 5), homeMatrix);
+  if (homeMatrix) renderMatrixTable(ingredients.slice(0, 10), homeMatrix);
 
   // Live Autocomplete on Hero Search
   const heroSearch = $("#hero-search");
@@ -403,7 +472,7 @@
             <div><span class="eyebrow">RELATED PROFILES</span><h2 class="section-title mt-2">Continue exploring</h2></div>
             <a href="ingredients.html" class="text-link">View all <i class="bi bi-arrow-up-right"></i></a>
           </div>
-          <div class="row g-4">${ingredients.filter(entry => entry.slug !== item.slug).slice(0, 4).map(card).join("")}</div>
+          <div class="row g-4">${ingredients.filter(entry => entry.slug !== item.slug).slice(0, 3).map(card).join("")}</div>
         </div>
       </section>`;
     }
@@ -441,6 +510,27 @@
     setCompareList(list);
     if (detail) location.reload();
   });
+
+  // /* ========== IDS-21-12-26 - 02 ========= */
+  // Click-to-open card navigation (ignores compare button clicks)
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-compare-slug]")) return;
+    const cardEl = e.target.closest(".ingredient-fruit-card");
+    if (!cardEl) return;
+    const slug = cardEl.getAttribute("data-ingredient-slug");
+    if (slug) location.href = `ingredient.html?slug=${encodeURIComponent(slug)}`;
+  });
+
+  // Keyboard navigation (Enter / Space)
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const cardEl = e.target.closest(".ingredient-fruit-card");
+    if (!cardEl || e.target.closest("[data-compare-slug]")) return;
+    e.preventDefault();
+    const slug = cardEl.getAttribute("data-ingredient-slug");
+    if (slug) location.href = `ingredient.html?slug=${encodeURIComponent(slug)}`;
+  });
+  // /* ========== IDS-21-12-26 - 02 ========= */
 
   const clearBtn = $("#clear-compare");
   if (clearBtn) clearBtn.addEventListener("click", () => setCompareList([]));

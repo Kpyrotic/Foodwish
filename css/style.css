@@ -1998,8 +1998,120 @@ img {
   font-size: 12.5px;
   font-weight: 600;
 }
+
 /* // <!-- ========== IDF-GEM - 19-12-26-14 ========= --> */
 
+/* ========== IDF-GEM - 20-12-26-19 ========= */
+/* Shared Full-Bleed Glass Photo Card (Overview, Ingredients, Blog) */
+.fw-photo-card {
+  position: relative;
+  height: 440px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  color: #F7FBFD;
+  background-color: #003135;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 12px 28px rgba(0, 49, 53, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fw-photo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(0, 49, 53, 0.28);
+}
+
+/* Option 1 deep-teal gradient scrim for high contrast over any photo */
+.fw-photo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(0, 49, 53, 0.28) 0%,
+      rgba(2, 73, 80, 0.62) 48%,
+      rgba(0, 49, 53, 0.92) 100%);
+  z-index: 1;
+}
+
+.fw-photo-card-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Frosted glass pills (replaces .nutrition-pill + keeps compatibility) */
+.nutrition-pill,
+.fw-glass-pill {
+  background: rgba(175, 221, 229, 0.20);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(247, 251, 253, 0.34);
+  color: #F7FBFD;
+  border-radius: 50rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.fw-pill-accent {
+  background: rgba(150, 71, 52, 0.42);
+  border-color: rgba(247, 251, 253, 0.38);
+}
+
+/* Frosted info panel inside card */
+.info-box,
+.fw-card-info-box {
+  background: rgba(0, 49, 53, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(175, 221, 229, 0.24);
+  font-size: 0.85rem;
+  color: #F7FBFD;
+}
+
+.info-box p,
+.fw-card-info-box p {
+  margin-bottom: 0.45rem;
+  line-height: 1.4;
+}
+
+.info-box p:last-child,
+.fw-card-info-box p:last-child {
+  margin-bottom: 0;
+}
+
+.fw-label-teal {
+  color: #5CE1EC;
+}
+
+.fw-label-ice {
+  color: #AFDDE5;
+}
+
+.fw-label-rust {
+  color: #E58C76;
+}
+
+/* Variant heights for Blog & Overview compact cards */
+.fw-photo-card--blog {
+  height: 400px;
+}
+
+.fw-photo-card--overview {
+  height: 360px;
+}
+
+/* ========== IDF-GEM - 20-12-26-19 ========= */
 
 /* ========== IDF-GEM - 20-12-26-20 ========= */
 /* Scrollable Blog Edit Modal */
@@ -2030,4 +2142,119 @@ img {
 .modal-dialog-scrollable .modal-body::-webkit-scrollbar-track {
   background: transparent;
 }
+
 /* ========== IDF-GEM - 20-12-26-20 ========= */
+
+/* ========== IDS-21-12-26 - 02 ========= */
+/* ===== Ingredient Fruit Cards (check.html style) ===== */
+.ingredient-fruit-card {
+  position: relative;
+  height: 440px;
+  border: none;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.ingredient-fruit-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.2);
+}
+
+.ingredient-fruit-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0.55) 45%,
+      rgba(0, 0, 0, 0.88) 100%);
+  z-index: 1;
+}
+
+.ingredient-fruit-card .fruit-card-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ingredient-fruit-card .nutrition-pill {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ingredient-fruit-card .info-box {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 0.85rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.875rem;
+}
+
+.ingredient-fruit-card .info-box p {
+  margin-bottom: 0.45rem;
+  line-height: 1.4;
+}
+
+.ingredient-fruit-card .info-box p:last-child {
+  margin-bottom: 0;
+}
+
+.ingredient-fruit-card .card-compare-btn {
+  position: static;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.ingredient-fruit-card .card-compare-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.ingredient-fruit-card .card-compare-btn.active {
+  background: #20c997;
+  border-color: #20c997;
+  color: #fff;
+}
+
+.ingredient-fruit-card .card-category-inline {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #afdde5;
+  margin-bottom: 0.15rem;
+}
+
+/* ========== IDS-21-12-26 - 02 ========= */

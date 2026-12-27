@@ -32,7 +32,7 @@ Please be advised that the website name **[FoodWish]** and the domain name **`[d
 
 For official inquiries regarding this domain or project name, please contact:
 * **Owner:** [Animesh Pal] [Kpyrotic]
-* **Email:** [invalid7770@gmail.com]
+* **Email:** [support@densview.com]
 
 ---
 *© 2026 [Kpyrotic]. All Rights Reserved.*

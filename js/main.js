@@ -35,8 +35,8 @@
   <nav class="navbar navbar-expand-lg site-navbar">
     <div class="container">
       <a class="navbar-brand" href="index.html">
-        <span class="brand-mark"><i class="bi bi-hexagon-half"></i></span>
-        <span>food<span class="brand-accent">wise</span><small>INGREDIENT INTELLIGENCE</small></span>
+        <span class="brand-mark"><i class="bi bi-egg"></i></span>
+        <span>Dens<span class="brand-accent">View</span><small>INGREDIENT INTELLIGENCE</small></span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -49,6 +49,7 @@
           <li class="nav-item py-1"><a class="nav-link ${currentFile === "blog.html" ? "active" : ""}" href="blog.html">Blogs</a></li>
           <li class="nav-item py-1"><a class="nav-link ${currentFile === "about.html" ? "active" : ""}" href="about.html">About</a></li>
           <li class="nav-item py-1"><a class="nav-link ${currentFile === "contact.html" ? "active" : ""}" href="contact.html">Contact</a></li>
+          <li class="nav-item py-1"><a class="nav-link ${currentFile === "help.html" ? "active" : ""}" href="help.html">Help</a></li>
           <div class="d-flex flex-wrap mt-2 gap-2 hero-cta-group">
             <div class="d-flex align-items-center gap-2 ms-lg-3" id="header-auth-slot"></div>
           </div>
@@ -63,12 +64,11 @@
     <div class="container">
       <div class="row g-4 pb-5">
         <div class="col-lg-5">
-          <a class="footer-brand" href="index.html"><i class="bi bi-hexagon-half"></i> food<span>wise</span></a>
+          <a class="footer-brand" href="index.html"><i class="bi bi-hexagon-half"></i> Dens<span>View</span></a>
           <p class="footer-about mt-3">Structured, evidence-informed guides to everyday ingredients — separating established nutrition science from early research.</p>
         </div>
         <div class="col-6 col-lg-2">
           <h6>Directory</h6>
-          <a href="ingredients.html">Ingredient Index</a>
           <a href="ingredients.html?view=table">Ingredients view</a>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
@@ -80,6 +80,7 @@
           <a href="terms.html">Terms &amp; Conditions</a>
           <a href="privacy.html">Privacy Policy</a>
           <a href="contact.html">Contact Team</a>
+          <a href="help.html">Help Center</a>
         </div>
         <div class="col-lg-3">
           <h6>Editorial Standard</h6>
@@ -87,7 +88,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="year"></span> FoodWise Ingredient Intelligence. All rights reserved.</span>
+        <span>© <span id="year"></span> DensView Ingredient Intelligence. All rights reserved.</span>
         <span>Educational reference only — not medical advice.</span>
       </div>
     </div>
@@ -116,32 +117,6 @@
   if (year) year.textContent = new Date().getFullYear();
 
   const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-  // Card Renderer with Compare Pin
-  // const card = item => {
-  //   const isPinned = getCompareList().includes(item.slug);
-  //   const keyMetric = item.nutrition?.[0] ? `${item.nutrition[0][0]}: ${item.nutrition[0][1]}` : item.category;
-  //   return `
-  //   <div class="col-sm-6 col-lg-3">
-  //     <div class="ingredient-card">
-  //       <div class="ingredient-card-image">
-  //         <a href="ingredient.html?slug=${encodeURIComponent(item.slug)}">
-  //           <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
-  //         </a>
-  //         <span class="card-category">${escapeHTML(item.category)}</span>
-  //         <button type="button" class="card-compare-btn ${isPinned ? "active" : ""}" data-compare-slug="${escapeHTML(item.slug)}" title="${isPinned ? "Remove from comparison" : "Pin to compare"}">
-  //           <i class="bi ${isPinned ? "bi-check-lg" : "bi-plus-lg"}"></i>
-  //         </button>
-  //       </div>
-  //       <a class="ingredient-card-body" href="ingredient.html?slug=${encodeURIComponent(item.slug)}">
-  //         <h3>${escapeHTML(item.name)}</h3>
-  //         <p>${escapeHTML(item.tagline)}</p>
-  //         <span class="card-meta-pill">${escapeHTML(keyMetric)}</span>
-  //         <span class="card-read">Inspect profile <i class="bi bi-arrow-right"></i></span>
-  //       </a>
-  //     </div>
-  //   </div>`;
-  // };
 
   // /* ========== IDS-21-12-26 - 02 ========= */
   // Truncate helper for card info-box

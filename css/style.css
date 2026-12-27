@@ -35,6 +35,11 @@
   box-sizing: border-box;
 }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   margin: 0;
   color: var(--ink-primary);
@@ -1586,6 +1591,35 @@ img {
   }
 
   /* <!-- ========== IDF-GEM - 19-12-26-10 ========= --> */
+
+  /* ========== IDF-GEM - 27-12-26-28D ========= */
+  .metrics-bar {
+    padding: 14px 0;
+  }
+
+  .metrics-bar .row {
+    --bs-gutter-x: 0.65rem;
+    --bs-gutter-y: 0.65rem;
+  }
+
+  .metric-item {
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+
+  .metric-value {
+    font-size: 18px;
+    line-height: 1.15;
+  }
+
+  .metric-label {
+    font-size: 9.5px;
+    letter-spacing: 0.4px;
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+
+  /* ========== IDF-GEM - 27-12-26-28D ========= */
 }
 
 /* <!-- ========== IDF-GEM - 17-12-26-04 ========= --> */
